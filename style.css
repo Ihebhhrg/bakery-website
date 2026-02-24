@@ -1,0 +1,25 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #fffcf3;
+  --bg2: #fff8e7;
+  --white: #ffffff;
+  --yellow: #f9c23c;
+  --yellow-d: #e8a800;
+  --yellow-l: #fef3c7;
+  --yellow-xl: #fffbeb;
+  --yellow-glow: rgba(249, 194, 60, 0.35);
+  --brown: #3d2b1f;
+  --brown-m: #7c5c43;
+  --brown-l: rgba(61, 43, 31, 0.55);
+  --border: rgba(249, 194, 60, 0.22);
+  --border-s: rgba(61, 43, 31, 0.09);
+}
+
+
