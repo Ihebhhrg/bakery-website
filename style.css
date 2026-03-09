@@ -7,19 +7,114 @@
 }
 
 :root {
-  --bg: #fffcf3;
-  --bg2: #fff8e7;
+  --cream: #fffdf5;
+  --yellow: #f5c800;
+  --yellow-light: #fff3a3;
+  --yellow-deep: #e0aa00;
+  --brown: #3a2510;
+  --brown-mid: #6b4226;
   --white: #ffffff;
-  --yellow: #f9c23c;
-  --yellow-d: #e8a800;
-  --yellow-l: #fef3c7;
-  --yellow-xl: #fffbeb;
-  --yellow-glow: rgba(249, 194, 60, 0.35);
-  --brown: #3d2b1f;
-  --brown-m: #7c5c43;
-  --brown-l: rgba(61, 43, 31, 0.55);
-  --border: rgba(249, 194, 60, 0.22);
-  --border-s: rgba(61, 43, 31, 0.09);
+  --shadow: rgba(58, 37, 16, 0.12);
 }
 
+html {
+  scroll-behavior: smooth;
+}
 
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  overflow-x: hidden;
+}
+
+/* ── CURSOR ── */
+.cursor {
+  width: 18px;
+  height: 18px;
+  background: var(--yellow);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.1s,
+    width 0.3s,
+    height 0.3s,
+    background 0.3s;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--yellow-deep);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.18s ease,
+    width 0.3s,
+    height 0.3s,
+    opacity 0.3s;
+  opacity: 0.6;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 60px;
+  transition:
+    background 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.5s,
+    padding 0.4s;
+  animation: navDrop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes navDrop {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+nav.scrolled {
+  background: rgba(255, 253, 245, 0.94);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 2px 40px var(--shadow);
+  padding: 14px 60px;
+}
+
+/* Logo */
+.nav-logo {
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--brown);
+  letter-spacing: -0.5px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
