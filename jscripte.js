@@ -1,0 +1,21 @@
+// Sticky nav
+window.addEventListener("scroll", () => {
+  document
+    .getElementById("nav")
+    .classList.toggle("scrolled", window.scrollY > 60);
+});
+
+// Hamburger menu
+const hamburger = document.getElementById("hamburger");
+const drawer = document.getElementById("mobileDrawer");
+function toggleMenu(open) {
+  hamburger.classList.toggle("open", open);
+  drawer.classList.toggle("open", open);
+  document.body.style.overflow = open ? "hidden" : "";
+}
+hamburger.addEventListener("click", () =>
+  toggleMenu(!drawer.classList.contains("open")),
+);
+document.querySelectorAll(".drawer-link").forEach((el) => {
+  el.addEventListener("click", () => toggleMenu(false));
+});
