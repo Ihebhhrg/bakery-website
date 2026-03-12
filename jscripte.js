@@ -19,3 +19,13 @@ hamburger.addEventListener("click", () =>
 document.querySelectorAll(".drawer-link").forEach((el) => {
   el.addEventListener("click", () => toggleMenu(false));
 });
+
+// Loading screen
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+    setTimeout(() => {
+      document.getElementById('loader').remove();
+    }, 600);
+  }, 2200);
+});

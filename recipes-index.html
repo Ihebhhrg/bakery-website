@@ -9,6 +9,7 @@
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <style>
       *,
       *::before,
@@ -1211,6 +1212,53 @@
           grid-template-columns: 1fr;
         }
       }
+      /* recipe card */
+      .recipe-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .img-hover-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: 24px;
+        overflow: hidden;
+      }
+      .recipe-hover-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.1);
+        opacity: 0;
+        transition:
+          opacity 0.5s ease,
+          transform 0.6s ease;
+      }
+      .recipe-hover-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.85) 0%,
+          rgba(0, 0, 0, 0.3) 60%,
+          transparent 100%
+        );
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+      .recipe-card:hover .recipe-hover-img {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .recipe-card:hover .recipe-hover-overlay {
+        opacity: 1;
+      }
+      .recipe-thumb,
+      .recipe-body {
+        position: relative;
+        z-index: 1;
+      }
     </style>
   </head>
   <body>
@@ -1220,26 +1268,33 @@
     <!-- MOBILE DRAWER -->
     <div class="mobile-drawer" id="mobileDrawer">
       <ul>
-        <li><a href="sweet-cakes.html" class="drawer-link">Home</a></li>
-        <li><a href="sweet-cakes.html#menu" class="drawer-link">Menu</a></li>
-        <li><a href="#" class="drawer-link">Recipes</a></li>
+        <li><a href="index.html" class="drawer-link">Home</a></li>
+        <li><a href="index.html#menu" class="drawer-link">Menu</a></li>
+        <li><a href="recipes-index.html" class="drawer-link">Recipes</a></li>
         <li>
-          <a href="sweet-cakes.html#contact" class="drawer-link">Contact</a>
+          <a href="index.html#contact" class="drawer-link">Contact</a>
         </li>
       </ul>
-      <button class="mobile-drawer-cta drawer-link">Order Now ✦</button>
+      <a
+        href="https://wa.me/YOUR_PHONE_NUMBER"
+        target="_blank"
+        class="mobile-drawer-cta drawer-link"
+        >Order Now ✦</a
+      >
     </div>
 
     <!-- NAV -->
     <nav id="nav">
-      <a href="sweet-cakes.html" class="nav-logo">Sweet<span>Cakes</span></a>
+      <a href="index.html" class="nav-logo">Sweet<span>Cakes</span></a>
       <ul class="nav-links">
-        <li><a href="sweet-cakes.html">Home</a></li>
-        <li><a href="sweet-cakes.html#menu">Menu</a></li>
-        <li><a href="sweet-cakes.html" class="active">Recipes</a></li>
-        <li><a href="sweet-cakes.html#contact">Contact</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#menu">Menu</a></li>
+        <li><a href="recipes-index.html" class="active">Recipes</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
-      <button class="nav-cta"><span>Order Now ✦</span></button>
+      <a href="https://wa.me/213658804037" target="_blank" class="nav-cta"
+        ><span>Order Now ✦</span></a
+      >
       <button class="hamburger" id="hamburger" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -1332,6 +1387,14 @@
           data-category="cakes"
           data-recipe="0"
         >
+          <div class="img-hover-wrap">
+            <img
+              src="/assets/MINI CAKE.jpg"
+              alt="cake"
+              class="recipe-hover-img"
+            />
+            <div class="recipe-hover-overlay"></div>
+          </div>
           <div class="recipe-thumb yellow">
             🎂
             <div class="recipe-badge featured">★ Featured</div>
@@ -1365,6 +1428,10 @@
           data-category="cookies"
           data-recipe="1"
         >
+          <div class="img-hover-wrap">
+            <img src="/assets/COOKIES.jpg" class="recipe-hover-img" />
+            <div class="recipe-hover-overlay"></div>
+          </div>
           <div class="recipe-thumb cream">
             🍪
             <div class="recipe-badge">Quick</div>
@@ -1390,6 +1457,10 @@
 
         <!-- Card 3 -->
         <div class="recipe-card reveal" data-category="pastry" data-recipe="2">
+          <div class="img-hover-wrap">
+            <img src="/assets/CROISSANT.jpg" class="recipe-hover-img" />
+            <div class="recipe-hover-overlay"></div>
+          </div>
           <div class="recipe-thumb brown">🥐</div>
           <div class="recipe-body">
             <div class="recipe-meta">
@@ -1417,12 +1488,16 @@
           data-category="nobake"
           data-recipe="3"
         >
+          <div class="img-hover-wrap">
+            <img src="/assets/BIRTHDAY CAKE.jpg" class="recipe-hover-img" />
+            <div class="recipe-hover-overlay"></div>
+          </div>
           <div class="recipe-thumb pink">🍓</div>
           <div class="recipe-body">
             <div class="recipe-meta">
               <span>⏱ 20 min</span><span>🍽 6 servings</span>
             </div>
-            <div class="recipe-name">Strawberry Cheesecake Cups</div>
+            <div class="recipe-name">Strawberry Birthday Cake</div>
             <div class="recipe-desc">
               No-bake cream cheese filling, buttery graham base, fresh berries.
             </div>
@@ -1443,6 +1518,10 @@
           data-category="cakes"
           data-recipe="4"
         >
+          <div class="img-hover-wrap">
+            <img src="/assets/BROWNIES.jpg" class="recipe-hover-img" />
+            <div class="recipe-hover-overlay"></div>
+          </div>
           <div class="recipe-thumb dark">🍫</div>
           <div class="recipe-body">
             <div class="recipe-meta">
@@ -1467,6 +1546,10 @@
 
         <!-- Card 6 -->
         <div class="recipe-card reveal" data-category="quick" data-recipe="5">
+          <div class="img-hover-wrap">
+            <img src="/assets/LEMON DRIZZLE.jpg" class="recipe-hover-img" />
+            <div class="recipe-hover-overlay"></div>
+          </div>
           <div class="recipe-thumb mint">🧁</div>
           <div class="recipe-body">
             <div class="recipe-meta">
@@ -1493,6 +1576,10 @@
           data-category="pastry"
           data-recipe="6"
         >
+          <div class="img-hover-wrap">
+            <img src="/assets/LEMON TART.jpg" class="recipe-hover-img" />
+            <div class="recipe-hover-overlay"></div>
+          </div>
           <div class="recipe-thumb yellow">🥧</div>
           <div class="recipe-body">
             <div class="recipe-meta">
@@ -1520,6 +1607,10 @@
           data-category="nobake"
           data-recipe="7"
         >
+          <div class="img-hover-wrap">
+            <img src="/assets/VANILLA PANNA.jpg" class="recipe-hover-img" />
+            <div class="recipe-hover-overlay"></div>
+          </div>
           <div class="recipe-thumb cream">🍮</div>
           <div class="recipe-body">
             <div class="recipe-meta">
@@ -1551,9 +1642,13 @@
         just sweetness.
       </p>
       <div class="newsletter-form">
-        <input type="email" placeholder="your@email.com" />
-        <button>Subscribe ✦</button>
+        <input type="email" id="subscriberEmail" placeholder="your@email.com" />
+        <button onclick="subscribeEmail()">Subscribe ✦</button>
       </div>
+      <p
+        id="subscribeMsg"
+        style="color: #f5c800; margin-top: 14px; font-size: 0.9rem"
+      ></p>
     </div>
 
     <!-- FOOTER -->
@@ -1562,7 +1657,7 @@
         <div>
           <div class="footer-logo">Sweet<span>Cakes</span></div>
           <p class="footer-desc">
-            Baking happiness since 2012. Every cake tells a story — let us help
+            Baking happiness since 2024. Every cake tells a story — let us help
             you tell yours.
           </p>
         </div>
@@ -1587,15 +1682,14 @@
         <div class="footer-col">
           <h4>Visit Us</h4>
           <ul>
-            <li><a href="#">42 Baker Street</a></li>
-            <li><a href="#">Mon–Fri 7am–8pm</a></li>
-            <li><a href="#">Sat–Sun 8am–6pm</a></li>
-            <li><a href="#">hello@sweetcakes.com</a></li>
+            <li><a href="#">Oum El Bouaghi</a></li>
+
+            <li><a href="#">sweetcakees23@gmail.com</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2024 Sweet Cakes Bakery. All rights reserved.</span>
+        <span>© 2026 Sweet Cakes Bakery. All rights reserved.</span>
         <span>Made with 🍰 & ❤️</span>
       </div>
     </footer>
@@ -1967,6 +2061,26 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeRecipe();
       });
+
+      emailjs.init("1ytm6-Bvop4CnGGIw");
+
+      function subscribeEmail() {
+        const email = document.getElementById("subscriberEmail").value;
+        const msg = document.getElementById("subscribeMsg");
+        if (!email) {
+          msg.textContent = "Please enter your email.";
+          return;
+        }
+        emailjs
+          .send("sweetcakes", "template_zthdg1h", { user_email: email })
+          .then(() => {
+            msg.textContent = "🎉 You are subscribed!";
+            document.getElementById("subscriberEmail").value = "";
+          })
+          .catch(() => {
+            msg.textContent = "❌ Something went wrong. Try again.";
+          });
+      }
     </script>
   </body>
 </html>
