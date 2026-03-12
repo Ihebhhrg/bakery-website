@@ -178,6 +178,9 @@ nav.scrolled {
   border: none;
   padding: 11px 26px;
   border-radius: 50px;
+   position: relative;
+  top: 4px;
+  
   font-family: "DM Sans", sans-serif;
   font-weight: 600;
   font-size: 0.88rem;
@@ -185,7 +188,7 @@ nav.scrolled {
   letter-spacing: 0.03em;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(245, 200, 0, 0.45);
+  box-shadow: 0 4px 16px rgba(136, 113, 12, 0.808);
   transition:
     color 0.3s,
     box-shadow 0.3s,
@@ -393,6 +396,107 @@ nav.scrolled {
 .btn-secondary:hover .arrow {
   background: var(--yellow);
   border-color: var(--yellow);
+}
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.8rem;
+  }
+  .hero-title em {
+    font-size: 2.8rem;
+  }
+  .hero-desc {
+    font-size: 0.95rem;
+    padding: 0 10px;
+  }
+  .btn-primary {
+    font-size: 0.85rem;
+    padding: 12px 22px;
+  }
+  .btn-secondary {
+    font-size: 0.85rem;
+  }
+  .btn-secondary .arrow {
+    width: 28px;
+    height: 28px;
+  }
+  .float-item { font-size: 1.8rem !important; }
+.game-link-btn { font-size: 0.75rem; padding: 7px 16px; }
+.scope-wrap { width: 110px; height: 110px; }
+}
+
+@media (max-width: 768px) {
+  .float-item { font-size: 1.8rem !important; }
+  .game-link-btn { 
+    font-size: 0.7rem !important; 
+    padding: 6px 14px !important;
+    top: 12% !important;
+  }
+  .scope-wrap { width: 110px; height: 110px; }
+
+  .about {
+  grid-template-columns: 1fr;
+  gap: 40px;
+  padding: 40px 20px;
+}
+.about-visual {
+  height: 280px;
+  max-width: 100%;
+}
+.about-img-main {
+  width: 160px; height: 200px;
+  font-size: 5rem;
+}
+.about-img-accent {
+  width: 80px; height: 80px;
+  font-size: 2rem;
+  right: 10px; bottom: 10px;
+}
+.about-stat {
+  left: 5px; top: 20px;
+  padding: 10px 12px;
+}
+.about-stat .num { font-size: 1.4rem; }
+.about-text { text-align: center; }
+.feature-list { justify-content: center; }
+
+.about {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 40px 20px;
+  }
+  .about-visual {
+    height: 220px;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .about-img-main {
+    width: 120px;
+    height: 150px;
+    font-size: 4rem;
+    position: absolute;
+    left: 30px;
+    top: 30px;
+  }
+  .about-img-accent {
+    width: 90px;
+    height: 90px;
+    font-size: 2.5rem;
+    position: absolute;
+    right: 30px;
+    bottom: 20px;
+  }
+  .about-stat {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    left: auto;
+    padding: 10px 14px;
+    white-space: nowrap;
+  }
+  .about-stat .num { font-size: 1.4rem; }
+  .about-text { text-align: center; }
 }
 
 /* HERO FLOATING ITEMS */
@@ -1046,6 +1150,7 @@ footer {
   border: none;
   padding: 16px 32px;
   border-radius: 50px;
+   margin-top: 4px;
   font-family: "DM Sans", sans-serif;
   font-size: 1rem;
   font-weight: 600;
@@ -1556,4 +1661,71 @@ footer {
   transform: translateX(-50%) translateY(-4px);
   box-shadow: 0 12px 30px rgba(245,200,0,0.6);
   background: var(--yellow-deep);
+}
+/* Drawer close button */
+.drawer-close {
+  position: absolute;
+  top: 18px; right: 20px;
+  background: none;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  color: var(--white);
+  font-size: 1.1rem;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.drawer-close:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.4);
+}
+
+/* Floating video scope */
+.scope-wrap {
+  position: absolute;
+  top: 8%; left: 34%;
+  transform: translateX(-50%);
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 2;
+  animation: floatAround 6s ease-in-out infinite;
+  box-shadow: 0 0 0 6px rgba(245,200,0,0.6),
+              0 0 0 12px rgba(245,200,0,0.2),
+              0 20px 60px rgba(0,0,0,0.5);
+}
+.scope-video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.scope-ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(245,200,0,0.8);
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.4);
+  pointer-events: none;
+}
+/* Crosshair lines */
+.scope-ring::before,
+.scope-ring::after {
+  content: '';
+  position: absolute;
+  background: rgba(245,200,0,0.4);
+}
+.scope-ring::before {
+  width: 1px; height: 100%;
+  left: 50%; top: 0;
+}
+.scope-ring::after {
+  height: 1px; width: 100%;
+  top: 50%; left: 0;
+}
+@media (max-width: 768px) {
+  .scope-wrap {
+    width: 100px;
+    height: 100px;
+    top: 5%;
+  }
 }

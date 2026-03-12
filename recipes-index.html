@@ -1259,7 +1259,29 @@
         position: relative;
         z-index: 1;
       }
+/* mobile drawer close button */
+      .drawer-close {
+  position: absolute;
+  top: 18px; right: 20px;
+  background: none;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  color: var(--white);
+  font-size: 1.1rem;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+.drawer-close:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.4);
+}
+
+
     </style>
+
+
   </head>
   <body>
     <div class="cursor" id="cursor"></div>
@@ -1267,6 +1289,7 @@
 
     <!-- MOBILE DRAWER -->
     <div class="mobile-drawer" id="mobileDrawer">
+      <button class="drawer-close" id="drawerClose">✕</button>
       <ul>
         <li><a href="index.html" class="drawer-link">Home</a></li>
         <li><a href="index.html#menu" class="drawer-link">Menu</a></li>
@@ -1759,6 +1782,7 @@
       document
         .querySelectorAll(".drawer-link")
         .forEach((el) => el.addEventListener("click", () => toggleMenu(false)));
+        document.getElementById("drawerClose").addEventListener("click", () => toggleMenu(false));
 
       /* ── Scroll Reveal ── */
       const io = new IntersectionObserver(

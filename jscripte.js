@@ -22,6 +22,7 @@ hamburger.addEventListener("click", () =>
 document.querySelectorAll(".drawer-link").forEach((el) => {
   el.addEventListener("click", () => toggleMenu(false));
 });
+document.getElementById('drawerClose').addEventListener('click', () => toggleMenu(false));
 
 // Loading screen
 window.addEventListener('load', () => {
